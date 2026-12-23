@@ -36,7 +36,7 @@ The wallet keeps your keys on your own computer. It stores and validates the who
 
 Every release page lists a SHA-256 value for each file. Compare your download with the value before you run it; the <a href="https://github.com/nyc-coin/newyorkcoin-safety-guide/blob/HEAD/newyorkcoin-verify-download.md">NewYorkCoin download verification steps</a> give the exact command for Windows, macOS and Linux.
 
-## What the wallet does
+## What the wallet does?
 
 - **Send and receive NYC.** Receive tab addresses start with `R`; bech32 addresses use the `nyc` prefix, and payment requests use the `newyorkcoin:` URI scheme. The Send tab shows the fee field, and the Transactions tab shows the confirmation count. The <a href="https://github.com/nyc-coin/newyorkcoin-wallet-guide/blob/HEAD/newyorkcoin-cannot-send.md">NewYorkCoin send error fixes</a> cover a stuck or rejected payment.
 - **Validate the chain yourself.** The wallet is a full node: it listens on port 17020, speaks protocol 70012 and relays blocks to peers. The <a href="https://github.com/nyc-coin/newyorkcoin-mining-guide/blob/HEAD/newyorkcoin-full-node.md">NewYorkCoin full node guide</a> covers the `nycd` daemon and `nyc-cli` for headless machines.
