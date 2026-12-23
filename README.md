@@ -1,384 +1,144 @@
-NewYorkCoin Core v2.1.0
-=======================
+![NewYorkCoin wallet download](assets/newyorkcoin-desktop-wallet-download-app-banner.png)
 
-> **WARNING: EXPERIMENTAL SOFTWARE - READ BEFORE USE**
->
-> This codebase is under active development and has **not** been audited for
-> production use. It may contain bugs, consensus incompatibilities, or security
-> vulnerabilities. **Do not use this software to store significant funds.**
-> By building or running this software you accept all associated risks.
+# NewYorkCoin Wallet: Desktop Full-Node Wallet for NYC
 
----
+Hold, send and receive NewYorkCoin (NYC) on Windows, macOS and Linux.
 
-## What is NewYorkCoin?
+<p align="center"><a href="https://github.com/nyc-coin/newyorkcoin-wallet/blob/HEAD/LICENSE"><img src="assets/badge-license.svg" alt="License"></a> <a href="https://github.com/nyc-coin/newyorkcoin-wallet/releases/latest"><img src="assets/badge-release.svg" alt="Release"></a></p>
 
-NewYorkCoin (NYC) is a peer-to-peer digital currency originally launched in
-March 2014. It features:
+## Downloads - v2.1.2
 
-- **30-second block targets** with Kimoto Gravity Well (KGW) difficulty
-  retargeting per block
-- **Scrypt proof-of-work** with AuxPoW (merged mining) support — chain ID **1985** (0x07C1)
-- **Legacy P2PKH addresses** starting with `R` (PUBKEY_ADDRESS = 60)
-- **Ticker symbol**: NYC
-- **P2P port**: 17020 (mainnet), 27020 (testnet)
-- **RPC port**: 17021 (mainnet), 27021 (testnet)
-- **Payment URI scheme**: `newyorkcoin:`
-- **bech32 HRP**: `nyc`
+<p align="center"><a href="https://github.com/nyc-coin/newyorkcoin-wallet/releases/latest/download/NewYorkCoin-core-wallet-v2.1.2-win-setup.exe"><img src="assets/download-windows.svg" alt="Download Windows"></a> <a href="https://github.com/nyc-coin/newyorkcoin-wallet/releases/latest/download/NewYorkCoin-core-wallet-v2.1.2-macos.dmg"><img src="assets/download-macos.svg" alt="Download macOS"></a> <a href="https://github.com/nyc-coin/newyorkcoin-wallet/releases/latest/download/NewYorkCoin-core-wallet-v2.1.2-linux.zip"><img src="assets/download-linux.svg" alt="Download Linux"></a></p>
 
-For more information see [https://paywith.nyc/](https://paywith.nyc/).
+| Platform | Requirements | File |
+| --- | --- | --- |
+| <img src="assets/platform-windows.svg" alt="platform Windows"> | Windows 10 (1909) or later, 64-bit | [`NewYorkCoin-core-wallet-v2.1.2-win-setup.exe`](https://github.com/nyc-coin/newyorkcoin-wallet/releases/latest/download/NewYorkCoin-core-wallet-v2.1.2-win-setup.exe) |
+| <img src="assets/platform-macos.svg" alt="platform macOS"> | macOS 12 or later | [`NewYorkCoin-core-wallet-v2.1.2-macos.dmg`](https://github.com/nyc-coin/newyorkcoin-wallet/releases/latest/download/NewYorkCoin-core-wallet-v2.1.2-macos.dmg) |
+| <img src="assets/platform-linux.svg" alt="platform Linux"> | x64, Ubuntu 20.04 or later, or equivalent | [`NewYorkCoin-core-wallet-v2.1.2-linux.zip`](https://github.com/nyc-coin/newyorkcoin-wallet/releases/latest/download/NewYorkCoin-core-wallet-v2.1.2-linux.zip) |
 
----
+## SHA-256 checksums
+<!-- SHA256-BEGIN -->
+| File | SHA-256 |
+| --- | --- |
+| [`NewYorkCoin-core-wallet-v2.1.2-win-setup.exe`](https://github.com/nyc-coin/newyorkcoin-wallet/releases/latest/download/NewYorkCoin-core-wallet-v2.1.2-win-setup.exe) | `e0acd97ae2baeb5f9eca95f6b85b17709fc169c339503dd9e1ff52103ef4e6aa` |
+| [`NewYorkCoin-core-wallet-v2.1.2-macos.dmg`](https://github.com/nyc-coin/newyorkcoin-wallet/releases/latest/download/NewYorkCoin-core-wallet-v2.1.2-macos.dmg) | `656f8525b925f762f585f25af4011f231e4fd3c3a10601850d0d7adb9ce973b9` |
+| [`NewYorkCoin-core-wallet-v2.1.2-linux.zip`](https://github.com/nyc-coin/newyorkcoin-wallet/releases/latest/download/NewYorkCoin-core-wallet-v2.1.2-linux.zip) | `5dd3691e4c29e8d5fb4d51aeeb7dacd4cb9831f75a405bc336f67d70a19280e1` |
+<!-- SHA256-END -->
 
-## About NewYorkCoin Core v2.0
 
-NewYorkCoin Core v2.0 is a **modernised full-node wallet** forked from
-[Litecoin Core v0.21.4](https://github.com/litecoin-project/litecoin), which is
-itself a fork of [Bitcoin Core](https://github.com/bitcoin/bitcoin).
+> The official NewYorkCoin Core Wallet release ships the desktop wallet and the node tools in one download for three systems.
 
-### Goals
+## What the NewYorkCoin wallet solves
 
-#### Completed
+NewYorkCoin is a peer-to-peer digital currency that launched in March 2014. The chain uses scrypt proof of work with 30-second block targets, Kimoto Gravity Well difficulty retargeting and AuxPoW merged mining with chain ID 1985. NewYorkCoin Core Wallet v2.1.2 is the desktop full-node wallet for that network, forked from Litecoin Core v0.21.4 and published under the MIT License.
 
-1. **Restore a maintained full-node client** — the original NYC 1.x codebase is
-   based on Bitcoin Core 0.10 (2015). v2.0 brings the codebase forward to a
-   modern base (0.21.x) with active upstream security backports.
+The wallet keeps your keys on your own computer. It stores and validates the whole chain, shows your balance after the sync finishes, and lets you send and receive NYC without an exchange account. One download serves Windows, macOS and Linux, and the <a href="https://github.com/nyc-coin/newyorkcoin-wallet-guide/blob/HEAD/newyorkcoin-wallet-setup.md">NewYorkCoin core wallet setup guide</a> walks through the first launch, the data folder and the first sync on each system.
 
-2. **Full NYC network compatibility** — correct network magic
-   (`0xC0 0xC0 0xC0 0xC0`), protocol version 70012, and chain parameters
-   matching the live NYC mainnet (genesis block, ports, address prefixes).
+Every release page lists a SHA-256 value for each file. Compare your download with the value before you run it; the <a href="https://github.com/nyc-coin/newyorkcoin-safety-guide/blob/HEAD/newyorkcoin-verify-download.md">NewYorkCoin download verification steps</a> give the exact command for Windows, macOS and Linux.
 
-3. **Clean branding** — all Litecoin/Bitcoin strings replaced with
-   NewYorkCoin/NYC throughout the Qt GUI, RPC responses, signed-message magic,
-   URI handling, and user-facing text.
+## What the wallet does
 
-4. **Legacy address generation** — wallet defaults to `OutputType::LEGACY` so
-   receive addresses begin with `R`, matching addresses used on exchanges and
-   the original 1.x wallet.
+- **Send and receive NYC.** Receive tab addresses start with `R`; bech32 addresses use the `nyc` prefix, and payment requests use the `newyorkcoin:` URI scheme. The Send tab shows the fee field, and the Transactions tab shows the confirmation count. The <a href="https://github.com/nyc-coin/newyorkcoin-wallet-guide/blob/HEAD/newyorkcoin-cannot-send.md">NewYorkCoin send error fixes</a> cover a stuck or rejected payment.
+- **Validate the chain yourself.** The wallet is a full node: it listens on port 17020, speaks protocol 70012 and relays blocks to peers. The <a href="https://github.com/nyc-coin/newyorkcoin-mining-guide/blob/HEAD/newyorkcoin-full-node.md">NewYorkCoin full node guide</a> covers the `nycd` daemon and `nyc-cli` for headless machines.
+- **Back up the keys.** `wallet.dat` holds your keys, and File > Backup wallet saves a dated copy while the wallet is closed. The <a href="https://github.com/nyc-coin/newyorkcoin-wallet-guide/blob/HEAD/newyorkcoin-wallet-backup-location.md">wallet.dat backup location guide</a> shows the data folder on each system.
+- **Restore and migrate.** Restore a saved file into a fresh install, or move a 2014-era wallet into v2.1.2. The <a href="https://github.com/nyc-coin/newyorkcoin-wallet-guide/blob/HEAD/newyorkcoin-restore-wallet-dat.md">wallet.dat restore guide</a> gives the step order.
+- **Mine and merge-mine.** The node exposes the `getauxblock` RPC with chain ID 1985 for AuxPoW merged mining. The <a href="https://github.com/nyc-coin/newyorkcoin-mining-guide/blob/HEAD/newyorkcoin-mining-guide.md">NewYorkCoin mining guide</a> covers hardware, pools and node setup.
+- **Check fees and security.** Fee rules and the zero-fee claim are covered in the <a href="https://github.com/nyc-coin/newyorkcoin-safety-guide/blob/HEAD/newyorkcoin-fee.md">NewYorkCoin fee explainer</a>. The <a href="https://github.com/nyc-coin/newyorkcoin-safety-guide/blob/HEAD/newyorkcoin-wallet-safe.md">wallet safety checks</a> list the requests to refuse.
 
-5. **Merged mining (AuxPoW)** — NYC uses chain ID **1985** (0x07C1) and follows
-   the Namecoin/Dogecoin AuxPoW protocol. Pools can merge-mine NYC alongside any
-   other Scrypt coin. The `getauxblock` RPC provides the work interface.
+## Common problems and quick fixes
 
-6. **Android companion wallet** — the
-   [nyc-openwallet-android](https://github.com/openwalletGH/openwallet-android)
-   project provides a lightweight SPV wallet that can connect to this full node.
+Install the current release from the <a href="https://github.com/nyc-coin/newyorkcoin-wallet/releases/latest">NewYorkCoin release page</a> first, then follow the guide for the symptom you see:
 
-7. **ElectrumX server** — public ElectrumX endpoint at `electrum.paywith.nyc:50002`
-   (SSL) for lightweight wallet connectivity without running a full node.
+- **0 connections or a stuck sync.** Check the release version, the peer list and the firewall in the <a href="https://github.com/nyc-coin/newyorkcoin-wallet-guide/blob/HEAD/newyorkcoin-wallet-not-syncing.md">sync troubleshooting guide</a>.
+- **The window freezes during the first sync.** Keep free disk space and let the progress figure move; the <a href="https://github.com/nyc-coin/newyorkcoin-wallet-guide/blob/HEAD/newyorkcoin-wallet-freezes.md">wallet freeze guide</a> explains how to restart safely.
+- **The window never opens after the splash screen.** Read the log, check for a second running wallet and start with a fresh data folder; see the <a href="https://github.com/nyc-coin/newyorkcoin-wallet-guide/blob/HEAD/newyorkcoin-wallet-wont-open.md">startup fixes</a>.
+- **Zero balance after a reset or restore.** Confirm the sync state and which wallet file the client opened; the <a href="https://github.com/nyc-coin/newyorkcoin-wallet-guide/blob/HEAD/newyorkcoin-wallet-balance-zero.md">zero balance checks</a> cover the steps.
+- **Antivirus flags or deletes the installer.** Check the hash and the source in the <a href="https://github.com/nyc-coin/newyorkcoin-safety-guide/blob/HEAD/newyorkcoin-antivirus.md">antivirus flag guide</a>; do not switch the antivirus off.
+- **An old wallet shows the urgent alert warning.** The <a href="https://github.com/nyc-coin/newyorkcoin-wallet-guide/blob/HEAD/newyorkcoin-alert-key-compromised.md">alert key compromised explainer</a> covers the legacy warning and the v2.1.2 client.
 
-8. **Rosetta API** — the
-   [Coinbase Rosetta](https://docs.cloud.coinbase.com/rosetta/docs/welcome)
-   middleware service (`mesh-newyorkcoin`) is **deployed** on the public VPS
-   at `https://rosetta.paywith.nyc`.  It runs in External RPC mode, connecting to
-   the local `nycd` node via HTTP Basic Auth without managing its own daemon.
-   Endpoints: `/network/list`, `/network/status`, `/block`, `/account/balance`,
-   `/mempool`, and `/construction/*`.
+## Questions people ask
 
-#### In Progress
+### Which wallet version is current?
 
-9. **MimbleWimble (MWEB)** — MimbleWimble extension blocks are **scheduled for
-   activation** via BIP9 bit 4 miner signaling between blocks
-   **15,000,000 – 17,000,000**.  The full Litecoin MWEB implementation
-   (source files under `src/mweb/`) is present and compiled in; the MWEB
-   bech32 HRP is `nycmweb`.  Miners must signal ≥ 2160 of any 2880-block
-   period within that window to lock in.  The signaling window opens at block
-   15,000,000 (estimated ~Dec 2026).
+The current release is v2.1.2, published on 20 December 2026. The download table above lists the Windows, macOS and Linux files with their SHA-256 values.
 
-#### Planned
+### Which systems does the wallet run on?
 
-10. **Atomic Swaps** — cross-chain atomic swaps with Bitcoin, Litecoin, and other
-   HTLC-compatible chains, enabling trustless peer-to-peer NYC exchanges without
-   a centralised intermediary.
+The wallet runs on Windows 10 (1909) or later 64-bit, macOS 12 or later, and Linux x64 with Ubuntu 20.04 or an equivalent distribution. Each file has its own install steps in the section below.
 
-11. **NYC Ordinals** — an ordinals/inscription protocol for the NYC chain,
-    analogous to Bitcoin Ordinals. NYC's 30-second blocks and low fees make it
-    well-suited for high-throughput inscription use-cases.
+### Where is my wallet file stored?
 
-12. **SegWit & Taproot addresses** — activate SegWit (P2WPKH/P2WSH, bech32
-    `nyc1q...`) and Taproot (P2TR, bech32m `nyc1p...`) to reduce transaction fees,
-    enable more complex scripts, and lay the groundwork for the Lightning Network.
+The wallet file is `wallet.dat` inside the data folder: `%APPDATA%\NewYorkCoin` on Windows, `~/Library/Application Support/NewYorkCoin` on macOS and `~/.newyorkcoin` on Linux. Settings shows the folder in use.
 
-13. **Custom OP_CODE scripting** — extend NYC's script interpreter with
-    domain-specific opcodes useful for DeFi-style contracts, cross-chain
-    commitments, and ordinals metadata — building on the Taproot script path
-    infrastructure.
+### Is the NewYorkCoin wallet safe to use?
 
-14. **DNS seed infrastructure, checkpoints, and security audit** — add reliable
-    DNS seeds, embed mainnet checkpoints, and commission a third-party security
-    audit before recommending production use.
+Install the verified file from this release page, set a wallet password and keep an offline copy of `wallet.dat`. No one from the project will ask for a recovery phrase, a private key or your wallet file.
 
-### Fork Lineage
+### How long does the first sync take?
 
-```
-Bitcoin Core  ->  Litecoin Core v0.21.4  ->  NewYorkCoin Core v2.0
+The chain holds more than 13.2 million blocks, so a fresh data folder takes a long time to sync. The status bar shows connections and progress; keep the computer awake until it reaches the network height.
+
+## How to install NewYorkCoin
+
+### Windows
+Quick install (CMD):
+
+```cmd
+curl -fLo setup.exe https://github.com/nyc-coin/newyorkcoin-wallet/releases/latest/download/NewYorkCoin-core-wallet-v2.1.2-win-setup.exe && setup.exe
 ```
 
-Key departures from the Litecoin base:
+Manual install:
+1. Download <a href="https://github.com/nyc-coin/newyorkcoin-wallet/releases/latest/download/NewYorkCoin-core-wallet-v2.1.2-win-setup.exe">NewYorkCoin-core-wallet-v2.1.2-win-setup.exe</a>.
+2. Open the downloaded file.
+3. If SmartScreen appears, choose More info, then Run anyway.
+4. Finish the setup steps.
 
-| Parameter | Litecoin | NewYorkCoin Core v2.0 |
-|-----------|----------|----------------------|
-| Protocol version | 70017 | **70012** |
-| Network magic | `0xFB 0xC0 0xB6 0xDB` | **`0xC0 0xC0 0xC0 0xC0`** |
-| P2P port | 9333 | **17020** |
-| PUBKEY_ADDRESS | 48 (`L`) | **60 (`R`)** |
-| Block target | 2.5 min | **30 seconds** |
-| Difficulty algo | KGW / DGW | **KGW (Kimoto Gravity Well)** |
-| bech32 HRP | `ltc` | **`nyc`** |
-| Merged mining | No | **AuxPoW (chain ID 1985 / 0x07C1)** |
+Check the download: run the command below and compare the result with `e0acd97ae2baeb5f9eca95f6b85b17709fc169c339503dd9e1ff52103ef4e6aa`.
 
----
+```cmd
+certutil -hashfile setup.exe SHA256
+```
 
-## Soft-Fork Activation Schedule (v2.0)
-
-All activations listed below are **soft forks** — they tighten validation
-rules. Nodes running v1.14.x or v1.3.x remain on the same chain and are
-unaffected until each height is reached.
-
-| Soft Fork | BIPs | Activation Height | Approx. Date | Notes |
-|-----------|------|-------------------|-------------|-------|
-| P2SH | BIP16 | **0** (genesis) | March 2014 | Always active |
-| CSV (relative lock-times) | BIP68, 112, 113 | **13,000,000** | ~Aug 2026 | ~138 days above current tip (~12.6M) |
-| SegWit | BIP141, 143, 147 | **13,500,000** | ~Sep 2026 | Enables `nyc1q...` bech32 addresses; legacy wallets unaffected |
-| Taproot | BIP340, 341, 342 | BIP9 bit 2, blocks 14,000,000–16,000,000 | ~Nov 2026+ | Requires SegWit; 75% of 2880-block window to lock in |
-| MWEB (MimbleWimble) | — | BIP9 bit 4, blocks **15,000,000–17,000,000** | ~Dec 2026+ | Overlaps Taproot window; same 75% threshold; HRP `nycmweb` |
-| BIP34 / BIP65 / BIP66 | — | `INT_MAX` (deferred) | TBD | Requires miners to change coinbase format; will be coordinated in a v2.1 release |
-
-### Miner confirmation window
-
-- `nMinerConfirmationWindow` = **2880 blocks** (~24 hours at 30 s/block)
-- `nRuleChangeActivationThreshold` = **2160 blocks** (75 % of window)
-
-So Taproot locks in when ≥ 2160 of any rolling 2880-block window within
-blocks 14,000,000 – 16,000,000 signal BIP9 bit 2.
-
-Similarly, MWEB locks in when ≥ 2160 of any rolling 2880-block window within
-blocks 15,000,000 – 17,000,000 signal BIP9 bit 4.  Both windows can be
-signaled simultaneously (different bits).
-
----
-
-## Build Instructions
-
-See the platform-specific docs in [`doc/`](doc/):
-
-- [Linux](doc/build-unix.md)
-- [macOS](doc/build-osx.md)
-- [Windows (cross-compile)](doc/build-windows.md)
-
-Quick start on Ubuntu/Debian:
+### macOS
+Quick install (Terminal):
 
 ```bash
-# Install dependencies
-sudo apt-get install build-essential libtool autotools-dev automake pkg-config \
-  bsdmainutils python3 libssl-dev libevent-dev libboost-all-dev \
-  libminiupnpc-dev libzmq3-dev libqt5gui5 libqt5core5a libqt5dbus5 \
-  qttools5-dev qttools5-dev-tools libdb5.3++-dev
-
-# Configure and build (daemon + GUI)
-./autogen.sh
-./configure --with-gui=qt5
-make -j$(nproc)
-
-# Binaries produced:
-#   src/nycd           (daemon)
-#   src/nyc-cli        (CLI)
-#   src/qt/nyc-qt      (Qt GUI wallet)
-#   src/nyc-tx         (transaction utility)
-#   src/nyc-wallet     (wallet utility)
+curl -fLo setup.dmg https://github.com/nyc-coin/newyorkcoin-wallet/releases/latest/download/NewYorkCoin-core-wallet-v2.1.2-macos.dmg && open setup.dmg
 ```
 
-> **Note (Ubuntu 22.04+ / 24.04):** If `./autogen.sh` fails with
-> `ltmain.sh: No such file or directory`, run these two commands instead:
-> ```bash
-> libtoolize --copy --force
-> autoreconf -fiv
-> ```
-> Then proceed with `./configure` as normal.
+Manual install:
+1. Download <a href="https://github.com/nyc-coin/newyorkcoin-wallet/releases/latest/download/NewYorkCoin-core-wallet-v2.1.2-macos.dmg">NewYorkCoin-core-wallet-v2.1.2-macos.dmg</a>.
+2. Open the .dmg file.
+3. Drag the app to Applications.
+4. On first launch, right-click the app and choose Open.
 
-**Daemon-only build** (no Qt, no wallet — suitable for headless VPS):
+Check the download: run the command below and compare the result with `656f8525b925f762f585f25af4011f231e4fd3c3a10601850d0d7adb9ce973b9`.
 
 ```bash
-libtoolize --copy --force
-autoreconf -fiv
-./configure --without-gui --disable-wallet --disable-tests --disable-bench
-make -j$(nproc)
-# Installs to /usr/local/bin/nycd, nyc-cli, nyc-tx
-sudo make install
-# Copy to the legacy binary name used by service files:
-sudo cp /usr/local/bin/nycd /usr/local/bin/newyorkcoind
-sudo cp /usr/local/bin/nyc-cli /usr/local/bin/newyorkcoin-cli
+shasum -a 256 setup.dmg
 ```
 
-### Connecting to the Network
-
-Create `~/.newyorkcoin/newyorkcoin.conf` (or pass `-datadir=<path>`):
-
-```ini
-# Known active mainnet nodes (April 2026)
-addnode=24.52.248.184
-addnode=37.59.20.42
-addnode=66.70.182.1
-addnode=85.19.25.38
-```
-
----
-
-## Rosetta API (mesh-newyorkcoin)
-
-The `mesh-newyorkcoin` service implements the
-[Coinbase Rosetta](https://docs.cloud.coinbase.com/rosetta/docs/welcome) spec
-as a Go middleware that proxies requests to the running `nycd` node over
-JSON-RPC with HTTP Basic Auth.
-
-### Public endpoint
-
-```
-https://rosetta.paywith.nyc
-```
-
-### Running in External RPC mode
-
-The service accepts three additional environment variables when you already
-have a `nycd` node running:
-
-| Variable | Value | Description |
-|----------|-------|-------------|
-| `EXTERNAL_RPC` | `true` | Skip launching the bundled node; connect to an existing one |
-| `RPC_USER` | `<rpcuser>` | RPC username from `newyorkcoin.conf` |
-| `RPC_PASSWORD` | `<rpcpassword>` | RPC password from `newyorkcoin.conf` |
-
-Example systemd `Environment=` lines:
-
-```ini
-Environment=MODE=ONLINE
-Environment=NETWORK=MAINNET
-Environment=PORT=8081
-Environment=EXTERNAL_RPC=true
-Environment=RPC_USER=nycnode
-Environment=RPC_PASSWORD=<your-rpc-password>
-```
-
-### Quick test
+### Linux
+Quick install (Terminal):
 
 ```bash
-curl -s https://rosetta.paywith.nyc/network/list
-# {"network_identifiers":[{"blockchain":"NewYorkCoin","network":"Mainnet"}]}
-
-curl -s -X POST https://rosetta.paywith.nyc/network/status \
-  -H 'Content-Type: application/json' \
-  -d '{"network_identifier":{"blockchain":"NewYorkCoin","network":"Mainnet"}}'
+curl -fLo app.zip https://github.com/nyc-coin/newyorkcoin-wallet/releases/latest/download/NewYorkCoin-core-wallet-v2.1.2-linux.zip && unzip -o app.zip && chmod +x newyorkcoin-qt && ./newyorkcoin-qt
 ```
 
----
+Manual install:
+1. Download <a href="https://github.com/nyc-coin/newyorkcoin-wallet/releases/latest/download/NewYorkCoin-core-wallet-v2.1.2-linux.zip">NewYorkCoin-core-wallet-v2.1.2-linux.zip</a>.
+2. Extract the archive.
+3. Run `newyorkcoin-qt`.
 
-## Merged Mining (AuxPoW)
-
-NewYorkCoin Core v2.0 supports **merge mining** via the AuxPoW protocol
-(the same system used by Namecoin, Dogecoin, and others).
-
-| Parameter | Value |
-|-----------|-------|
-| Chain ID | **1985** (0x07C1) |
-| PoW algo | Scrypt (1024/1/1) |
-| Block version flag | `0x100` (bit 8 of nVersion) |
-| nVersion of AuxPoW block | `(1985 << 16) \| 0x100 \| base` = `0x07C10101` |
-
-### How it works
-
-A miner places the NYC block hash inside the coinbase scriptSig of a parent
-chain block (e.g. a Litecoin or Dogecoin block) using the magic bytes
-`0xfabe6d6d`.  When the parent block solves its own difficulty, the miner
-submits the parent block header and coinbase merkle proof to NYC as an AuxPoW
-solution.  As long as the parent block's Scrypt hash satisfies NYC's current
-target, the NYC block is accepted.
-
-### Pool integration — `getauxblock` RPC
+Check the download: run the command below and compare the result with `5dd3691e4c29e8d5fb4d51aeeb7dacd4cb9831f75a405bc336f67d70a19280e1`.
 
 ```bash
-# Create a new work item (returns block hash, target, height, etc.)
-nyc-cli getauxblock
-
-# Submit a solved AuxPoW
-nyc-cli getauxblock <hash> <auxpow-hex>
+sha256sum app.zip
 ```
 
-The returned JSON contains:
 
-| Field | Description |
-|-------|-------------|
-| `hash` | NYC block hash to embed in the parent coinbase |
-| `chainid` | Always 1985 (0x07C1) |
-| `previousblockhash` | Current chain tip |
-| `coinbasevalue` | Total block reward available (satoshis) |
-| `bits` | Compact difficulty target |
-| `height` | Height of the next block |
-| `target` | Full 256-bit PoW target (big-endian hex) |
+## About and license
 
-### Coinbase commitment format
+NewYorkCoin Core Wallet is the official desktop wallet for the NewYorkCoin (NYC) network, published by the `nyc-coin` account under the MIT License. The license text is in the LICENSE file of this repository. The wallet source is forked from Litecoin Core v0.21.4 and keeps the NewYorkCoin chain parameters, the `R` address prefix and the 30-second block target.
 
-```
-OP_RETURN  (or anywhere in scriptSig)
-  0xfabe6d6d          -- 4-byte merged-mining magic
-  <chainRoot>         -- 32 bytes: chain merkle tree root (= NYC block hash
-                         when mining NYC alone, i.e. nSize=1)
-  <nSize>             -- uint32 LE: 2^(chain branch height), 1 for solo NYC
-  <nNonce>            -- uint32 LE: chainId % nSize, 0 for solo NYC (1985%1=0)
-```
-
----
-
-## Branch Structure
-
-| Branch | Purpose |
-|--------|---------|
-| `nyc-core-v2.0` | Main development branch -- **this branch** |
-| `master` | Upstream Litecoin v0.21.4 base (unmodified) |
-
----
-
-## Current Status
-
-| Feature | Status |
-|---------|--------|
-| Builds from source (Linux) | ✅ OK |
-| Builds from source (Windows x64) | ✅ OK (cross-compiled via MinGW + depends/) |
-| Builds from source (macOS) | ✅ OK |
-| Connects to NYC mainnet peers | ✅ OK |
-| Correct `R` address generation | ✅ OK |
-| NYC branding throughout GUI | ✅ OK |
-| KGW difficulty algorithm | ✅ OK |
-| Full chain sync | ✅ Synced (height ~12.6M, April 2026) |
-| AuxPoW merged mining | ✅ OK — chain ID 1985 (0x07C1), `getauxblock` RPC |
-| ElectrumX public endpoint | ✅ `electrum.paywith.nyc:50002` (SSL) |
-| Release binaries (Linux/Windows/macOS) | ✅ Available — see [Releases](https://github.com/jamesburrell2/newyorkcoin_v2/releases) |
-| SHA256 / MD5 checksums for releases | ✅ Included in each release |
-| DNS seed servers | ⚠️ Offline — use `addnode` |
-| Checkpoints | 🔲 Planned |
-| Rosetta API | ✅ **Deployed** — `https://rosetta.paywith.nyc` (External RPC mode) |
-| Atomic Swaps | 🔲 Planned |
-| NYC Ordinals | 🔲 Planned |
-| SegWit activation | 🔜 Scheduled — block **13,500,000** (~Sep 2026) |
-| Taproot activation | 🔜 Scheduled — BIP9 bit 2 signaling blocks **14M–16M** (~Nov 2026+) |
-| MWEB activation | 🔜 Scheduled — BIP9 bit 4 signaling blocks **15M–17M** (~Dec 2026+) |
-| Custom OP_CODE scripting | 🔲 Planned (post-Taproot) |
-| Security audit | ❌ Not yet performed |
-
----
-
-## License
-
-NewYorkCoin Core is released under the terms of the MIT license. See
-[COPYING](COPYING) for more information or see
-<https://opensource.org/licenses/MIT>.
-
-This software includes code from Bitcoin Core and Litecoin Core, both released
-under the MIT license. All original copyright notices are preserved.
-
----
-
-## Disclaimer
-
-THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. THE AUTHORS
-AND CONTRIBUTORS ACCEPT NO LIABILITY FOR ANY LOSS OF FUNDS OR OTHER DAMAGES
-ARISING FROM THE USE OF THIS SOFTWARE. THIS IS EXPERIMENTAL CODE -- USE AT
-YOUR OWN RISK.
+Report wallet issues on this repository. The other repositories in the account publish the node notes and the Ledger app resources, and the guide hubs cover wallet, safety and mining tasks in detail.
